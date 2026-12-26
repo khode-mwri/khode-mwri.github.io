@@ -1,63 +1,295 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mohamad — Telegram Bots, Web Apps & Automation</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohamad MWRI — Telegram Bots, Web Apps & Automation</title>
+<meta name="description" content="Telegram bots, web apps, automation and Excel systems. Shop bots with crypto payments, AI assistants, alert tools and dashboards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#eef1ff;line-height:1.6}
-.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 70px}
-.hero{padding:64px 0 40px}.badge{display:inline-block;padding:6px 12px;border:1px solid #3b4a7a;border-radius:999px;color:#9fd8ff;font-size:13px}
-h1{font-size:clamp(34px,6vw,62px);line-height:1.08;margin:18px 0 14px}h1 span{background:linear-gradient(90deg,#57c7ff,#8b7bff,#ff7bd5);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:19px;color:#c4cbE8;max-width:760px}.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-.btn{padding:12px 20px;border-radius:12px;text-decoration:none;font-weight:600}.primary{background:linear-gradient(90deg,#2ea6ff,#7b61ff);color:#fff}.ghost{border:1px solid #3b4a7a;color:#dbe4ff}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:18px 0 8px}
-.card{background:#121a33;border:1px solid #24315c;border-radius:18px;padding:22px}.card h3{margin:0 0 8px;font-size:19px}.card p,.card li{color:#c4cbe8}.card ul{margin:8px 0 0;padding-left:18px}
-h2{font-size:30px;margin:52px 0 6px}.sub{color:#9aa6cc;margin:0 0 10px}
-.tag{display:inline-block;margin:4px 4px 0 0;padding:5px 11px;border-radius:999px;background:#18244a;color:#cfe0ff;font-size:13px}
-.price{font-size:26px;font-weight:800;color:#fff}.from{color:#9aa6cc;font-size:13px}
-footer{margin-top:60px;padding-top:24px;border-top:1px solid #24315c;color:#9aa6cc}
-@media(max-width:560px){.hero{padding-top:36px}}
-</style></head><body><div class="wrap">
-<section class="hero">
-<span class="badge">Available for freelance projects</span>
-<h1>Telegram bots, web apps<br>&amp; <span>automation that runs itself</span></h1>
-<p class="lead">I'm Mohamad, a developer who builds practical systems for small businesses and online communities — shop bots with crypto payments, AI assistants, alert tools, dashboards, and Excel systems where one entry fills every sheet.</p>
-<div class="cta"><a class="btn primary" href="#services">See services</a><a class="btn ghost" href="#work">View work</a></div>
+:root{
+  --bg:#070a14; --panel:rgba(255,255,255,.045); --line:rgba(255,255,255,.09);
+  --text:#f2f4ff; --muted:#a7b0cf; --cyan:#4fd8ff; --violet:#8b7bff; --pink:#ff7bd5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.65;overflow-x:hidden}
+::selection{background:var(--violet);color:#fff}
+#scene{position:fixed;inset:0;z-index:0;pointer-events:none}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.glow{position:fixed;width:520px;height:520px;border-radius:50%;z-index:0;pointer-events:none;filter:blur(120px);opacity:.35}
+.glow.a{background:#1c4ed8;top:-160px;left:-120px}
+.glow.b{background:#7b2ff7;bottom:-200px;right:-140px}
+main{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:0 22px 90px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:26px 0}
+.logo{font-family:"Space Grotesk";font-weight:700;letter-spacing:.14em;font-size:15px}
+.logo b{color:var(--cyan)}
+nav .links{display:flex;gap:26px;font-size:14px}
+nav a{color:var(--muted);text-decoration:none;transition:color .25s}
+nav a:hover{color:#fff}
+.hero{min-height:86vh;display:flex;flex-direction:column;justify-content:center;padding:40px 0 70px;perspective:1200px}
+.badge{align-self:flex-start;display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel);backdrop-filter:blur(10px);font-size:13px;color:#cfe6ff}
+.badge i{width:8px;height:8px;border-radius:50%;background:#3dff9e;box-shadow:0 0 12px #3dff9e;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+h1{font-family:"Space Grotesk";font-weight:700;font-size:clamp(44px,8.5vw,96px);line-height:1.02;letter-spacing:-.02em;margin:26px 0 22px;transform-style:preserve-3d}
+h1 .grad{background:linear-gradient(92deg,var(--cyan),var(--violet) 55%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(16px,2.2vw,20px);color:var(--muted);max-width:680px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
+.btn{padding:14px 26px;border-radius:14px;text-decoration:none;font-weight:600;font-size:15px;transition:transform .25s,box-shadow .25s;will-change:transform}
+.btn.primary{background:linear-gradient(92deg,#1e9bff,#7b61ff);color:#fff;box-shadow:0 12px 34px rgba(80,110,255,.35)}
+.btn.primary:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(80,110,255,.5)}
+.btn.ghost{border:1px solid var(--line);color:var(--text);background:var(--panel);backdrop-filter:blur(10px)}
+.btn.ghost:hover{transform:translateY(-3px)}
+.stats{display:flex;gap:44px;flex-wrap:wrap;margin-top:58px}
+.stat b{font-family:"Space Grotesk";font-size:30px;display:block}
+.stat span{color:var(--muted);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:16px 0;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee .track{display:flex;gap:44px;width:max-content;animation:scroll 26s linear infinite;font-family:"Space Grotesk";letter-spacing:.18em;font-size:14px;color:var(--muted);white-space:nowrap}
+@keyframes scroll{to{transform:translateX(-50%)}}
+section{padding:84px 0 0}
+.kicker{font-family:"Space Grotesk";letter-spacing:.28em;font-size:12px;color:var(--cyan);text-transform:uppercase}
+h2{font-family:"Space Grotesk";font-size:clamp(30px,4.6vw,46px);letter-spacing:-.01em;margin:10px 0 8px}
+.sub{color:var(--muted);max-width:620px;margin-bottom:34px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;perspective:1100px}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px;backdrop-filter:blur(14px);transform-style:preserve-3d;transition:border-color .3s;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(120,160,255,.16),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{border-color:rgba(140,170,255,.45)}
+.card:hover::before{opacity:1}
+.card .icon{font-size:26px;display:block;margin-bottom:14px;transform:translateZ(34px)}
+.card h3{font-family:"Space Grotesk";font-size:20px;margin-bottom:8px;transform:translateZ(26px)}
+.card p,.card li{color:var(--muted);font-size:15px}
+.card ul{list-style:none;margin-top:6px}
+.card li{padding:5px 0 5px 20px;position:relative}
+.card li::before{content:"";position:absolute;left:0;top:14px;width:7px;height:7px;border-radius:2px;background:linear-gradient(135deg,var(--cyan),var(--violet))}
+.work .card{min-height:210px;display:flex;flex-direction:column}
+.work .num{font-family:"Space Grotesk";color:transparent;-webkit-text-stroke:1px rgba(160,190,255,.55);font-size:44px;font-weight:700;line-height:1;margin-bottom:16px}
+.price .from{color:var(--muted);font-size:13px;letter-spacing:.05em;text-transform:uppercase}
+.price .amount{font-family:"Space Grotesk";font-size:34px;font-weight:700;margin-top:6px}
+.price .amount small{font-size:14px;color:var(--muted);font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+.tag{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:14px;transition:transform .25s,border-color .25s}
+.tag:hover{transform:translateY(-3px) rotate(-1deg);border-color:rgba(140,170,255,.5)}
+.reveal{opacity:0;transform:translateY(34px) rotateX(6deg);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+footer{margin-top:96px;padding-top:30px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+footer a{color:#cfe6ff;text-decoration:none}
+@media(max-width:640px){nav .links{display:none}.stats{gap:28px}.hero{min-height:78vh}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas>
+<div class="glow a"></div><div class="glow b"></div><div class="grain"></div>
+<main>
+<nav>
+  <div class="logo">MOHAMAD<b>.</b>MWRI</div>
+  <div class="links"><a href="#services">Services</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="https://github.com/khode-mwri">GitHub</a></div>
+</nav>
+
+<header class="hero">
+  <span class="badge"><i></i>Available for freelance projects</span>
+  <h1 id="title">Telegram bots,<br>web apps &amp;<br><span class="grad">automation that<br>runs itself.</span></h1>
+  <p class="lead">I'm Mohamad MWRI. I build practical systems for small businesses and online communities — shop bots with crypto payments, AI assistants, alert tools, dashboards, and Excel systems where one entry fills every sheet.</p>
+  <div class="cta">
+    <a class="btn primary" href="#services">Explore services</a>
+    <a class="btn ghost" href="#work">Selected work</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>4</b><span>Service areas</span></div>
+    <div class="stat"><b>24/7</b><span>Systems running</span></div>
+    <div class="stat"><b>~1 min</b><span>Alert latency</span></div>
+    <div class="stat"><b>0</b><span>Double charges</span></div>
+  </div>
+</header>
+
+<div class="marquee"><div class="track" id="track"></div></div>
+
+<section id="services">
+  <div class="kicker reveal">What I build</div>
+  <h2 class="reveal">Four areas, one goal:<br>less manual work for you.</h2>
+  <p class="sub reveal">Every system is tested end to end — including payments and failure cases — before delivery.</p>
+  <div class="grid">
+    <article class="card tilt reveal"><span class="icon">🤖</span><h3>Telegram Bots</h3><ul>
+      <li>Shop bots with TON / USDT payment verification</li>
+      <li>AI assistants with web search &amp; memory</li>
+      <li>Price, wallet &amp; website alert bots</li>
+      <li>Channel automation &amp; admin panels</li></ul></article>
+    <article class="card tilt reveal"><span class="icon">🌐</span><h3>Websites &amp; Web Apps</h3><ul>
+      <li>Landing pages &amp; small business sites</li>
+      <li>Dashboards &amp; admin panels</li>
+      <li>Online shops &amp; catalogues</li>
+      <li>Fast APIs on Cloudflare Workers</li></ul></article>
+    <article class="card tilt reveal"><span class="icon">⚙️</span><h3>Automation</h3><ul>
+      <li>Scheduled jobs &amp; data pipelines</li>
+      <li>Monitoring &amp; instant alerts</li>
+      <li>Web scraping into sheets or Telegram</li>
+      <li>Connecting tools via APIs &amp; webhooks</li></ul></article>
+    <article class="card tilt reveal"><span class="icon">📊</span><h3>Excel &amp; Office Systems</h3><ul>
+      <li>One input table → automatic monthly sheets</li>
+      <li>Installment &amp; payment tracking</li>
+      <li>Dropdowns, validation, dashboards</li>
+      <li>Fixing broken, manual workbooks</li></ul></article>
+  </div>
 </section>
 
-<h2 id="services">Services</h2><p class="sub">Four areas, one goal: less manual work for you.</p>
-<div class="grid">
-<div class="card"><h3>🤖 Telegram Bots</h3><ul><li>Shop bots with TON/USDT payment verification</li><li>AI assistants with web search &amp; memory</li><li>Price, wallet &amp; website alert bots</li><li>Channel automation &amp; admin panels</li></ul></div>
-<div class="card"><h3>🌐 Websites &amp; Web Apps</h3><ul><li>Landing pages &amp; small business sites</li><li>Dashboards &amp; admin panels</li><li>Online shops &amp; catalogues</li><li>Fast APIs on Cloudflare Workers</li></ul></div>
-<div class="card"><h3>⚙️ Automation</h3><ul><li>Scheduled jobs &amp; data pipelines</li><li>Monitoring &amp; instant alerts</li><li>Web scraping into sheets or Telegram</li><li>Connecting tools via APIs &amp; webhooks</li></ul></div>
-<div class="card"><h3>📊 Excel &amp; Office Systems</h3><ul><li>One input table → automatic monthly sheets</li><li>Installment &amp; payment tracking</li><li>Dropdowns, validation, dashboards</li><li>Fixing broken, manual workbooks</li></ul></div>
-</div>
+<section id="work" class="work">
+  <div class="kicker reveal">Selected work</div>
+  <h2 class="reveal">Real systems,<br>running in production.</h2>
+  <p class="sub reveal">Not mockups — these run every day, handle real payments and real users.</p>
+  <div class="grid">
+    <article class="card tilt reveal"><div class="num">01</div><h3>Telegram store bot</h3><p>Full shop inside Telegram: catalogue, unique-amount invoices, on-chain TON/USDT verification, automatic fulfilment, discount codes, admin panel and a public delivery-proof channel. Payments are idempotent — retries never double-charge.</p></article>
+    <article class="card tilt reveal"><div class="num">02</div><h3>AI group assistant</h3><p>Answers when called by name, understands voice and photos, searches the web with cited sources, remembers users, and handles several people asking at once with queues and model fallbacks.</p></article>
+    <article class="card tilt reveal"><div class="num">03</div><h3>Solana wallet tracker</h3><p>Monitors profitable wallets and sends buy alerts to Telegram within about a minute, with per-wallet paper portfolios and a public dashboard of positions and trade history.</p></article>
+    <article class="card tilt reveal"><div class="num">04</div><h3>Insurance Excel system</h3><p>Enter a policy once; its installment schedule, monthly sheets, referrer sheet and totals update automatically. No macros — works in older Excel versions.</p></article>
+  </div>
+</section>
 
-<h2 id="work">Selected work</h2><p class="sub">Real systems, running in production.</p>
-<div class="grid">
-<div class="card"><h3>Telegram store bot</h3><p>Full shop inside Telegram: catalogue, unique-amount invoices, on-chain TON/USDT verification, automatic fulfilment, discount codes, admin panel and a public delivery-proof channel. Payments are idempotent — retries never double-charge.</p></div>
-<div class="card"><h3>AI group assistant</h3><p>Answers when called by name, understands voice and photos, searches the web with cited sources, remembers users, and handles several people asking at once with queues and model fallbacks.</p></div>
-<div class="card"><h3>Solana wallet tracker</h3><p>Monitors profitable wallets and sends buy alerts to Telegram within about a minute, with per-wallet paper portfolios and a public dashboard of positions and trade history.</p></div>
-<div class="card"><h3>Insurance Excel system</h3><p>Enter a policy once; its installment schedule, monthly sheets, referrer sheet and totals update automatically. No macros — works in older Excel versions.</p></div>
-</div>
+<section>
+  <div class="kicker reveal">Process</div>
+  <h2 class="reveal">How working with me feels.</h2>
+  <p class="sub reveal">Clear scope, early proof, no surprises at delivery.</p>
+  <div class="grid">
+    <article class="card tilt reveal"><span class="icon">🧭</span><h3>1 · Confirm the flow</h3><p>We agree exactly what the system should do, in plain language, before I build anything.</p></article>
+    <article class="card tilt reveal"><span class="icon">🧪</span><h3>2 · Testable first version</h3><p>You get a working version early — a test bot, a live link, or a sample file you can poke.</p></article>
+    <article class="card tilt reveal"><span class="icon">🚀</span><h3>3 · Tested end to end</h3><p>I test the real user journey, including payments and failure cases, before handover.</p></article>
+  </div>
+</section>
 
-<h2>How I work</h2>
-<div class="grid">
-<div class="card"><h3>1. Confirm the flow</h3><p>We agree exactly what the system should do, in plain language, before I build.</p></div>
-<div class="card"><h3>2. Testable first version</h3><p>You get a working version early — a test bot, a link, or a sample file.</p></div>
-<div class="card"><h3>3. Tested end to end</h3><p>I test the real user journey, including payments and failure cases, before delivery.</p></div>
-</div>
+<section id="pricing">
+  <div class="kicker reveal">Pricing</div>
+  <h2 class="reveal">Starting prices, honest quotes.</h2>
+  <p class="sub reveal">Final quote depends on scope. Hourly work $15–25/hr. Milestone payments for larger projects.</p>
+  <div class="grid price">
+    <article class="card tilt reveal"><div class="from">Telegram bot · basic</div><div class="amount"><small>from</small> $80</div></article>
+    <article class="card tilt reveal"><div class="from">Shop bot · crypto payments</div><div class="amount"><small>from</small> $250</div></article>
+    <article class="card tilt reveal"><div class="from">Alert / monitoring bot</div><div class="amount"><small>from</small> $120</div></article>
+    <article class="card tilt reveal"><div class="from">Website / landing page</div><div class="amount"><small>from</small> $100</div></article>
+    <article class="card tilt reveal"><div class="from">Excel automation system</div><div class="amount"><small>from</small> $60</div></article>
+    <article class="card tilt reveal"><div class="from">Automation pipeline</div><div class="amount"><small>from</small> $70</div></article>
+  </div>
+</section>
 
-<h2>Starting prices</h2><p class="sub">Final quote depends on scope. Hourly work $15–25/hr.</p>
-<div class="grid">
-<div class="card"><div class="from">Telegram bot, basic</div><div class="price">from $80</div></div>
-<div class="card"><div class="from">Shop bot with crypto payments</div><div class="price">from $250</div></div>
-<div class="card"><div class="from">Alert / monitoring bot</div><div class="price">from $120</div></div>
-<div class="card"><div class="from">Website or landing page</div><div class="price">from $100</div></div>
-<div class="card"><div class="from">Excel automation system</div><div class="price">from $60</div></div>
-<div class="card"><div class="from">Automation pipeline</div><div class="price">from $70</div></div>
-</div>
+<section>
+  <div class="kicker reveal">Stack</div>
+  <h2 class="reveal">Tools I reach for.</h2>
+  <p class="sub reveal">Boring where it should be, sharp where it counts.</p>
+  <div class="tags reveal" id="tags"></div>
+</section>
 
-<h2>Skills</h2>
-<p><span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">Python</span><span class="tag">Cloudflare Workers</span><span class="tag">Telegram Bot API</span><span class="tag">REST APIs</span><span class="tag">Webhooks</span><span class="tag">D1 / KV</span><span class="tag">Cron Jobs</span><span class="tag">Web Scraping</span><span class="tag">TON / USDT Payments</span><span class="tag">Solana</span><span class="tag">HTML/CSS</span><span class="tag">Excel Formulas</span></p>
+<footer>
+  <span>© Mohamad MWRI — built to keep running after delivery.</span>
+  <a href="https://github.com/khode-mwri">github.com/khode-mwri</a>
+</footer>
+</main>
 
-<footer>Built to keep running after delivery — payments, alerts, dashboards and office systems included.<br><a href="https://github.com/khode-mwri" style="color:#9fd8ff">github.com/khode-mwri</a></footer>
-</div></body></html>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  var skills=["JavaScript","TypeScript","Python","Cloudflare Workers","Telegram Bot API","REST APIs","Webhooks","D1 / KV","Cron Jobs","Web Scraping","TON / USDT Payments","Solana","HTML / CSS","Excel Formulas","Dashboards"];
+  document.getElementById('tags').innerHTML=skills.map(function(s){return '<span class="tag">'+s+'</span>'}).join('');
+  var words=["TELEGRAM BOTS","WEB APPS","AUTOMATION","EXCEL SYSTEMS","CRYPTO PAYMENTS","AI ASSISTANTS","DASHBOARDS","ALERTS"];
+  var line=words.concat(words).map(function(w){return '<span>'+w+'</span><span style="color:#4fd8ff">✦</span>'}).join('');
+  document.getElementById('track').innerHTML=line+line;
+
+  /* scroll reveal */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+
+  /* 3d tilt + spotlight */
+  if(matchMedia('(pointer:fine)').matches){
+    document.querySelectorAll('.tilt').forEach(function(card){
+      card.addEventListener('mousemove',function(ev){
+        var r=card.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height;
+        card.style.transform='rotateY('+((x-.5)*14)+'deg) rotateX('+((.5-y)*14)+'deg) translateZ(6px)';
+        card.style.setProperty('--mx',(x*100)+'%');card.style.setProperty('--my',(y*100)+'%');
+      });
+      card.addEventListener('mouseleave',function(){card.style.transform=''});
+    });
+    var title=document.getElementById('title');
+    addEventListener('mousemove',function(ev){
+      var x=ev.clientX/innerWidth-.5,y=ev.clientY/innerHeight-.5;
+      title.style.transform='rotateY('+(x*7)+'deg) rotateX('+(-y*7)+'deg)';
+      mouse.x=x;mouse.y=y;
+    });
+  }
+
+  /* three.js scene: wireframe torus knot + particles + floating shards */
+  var mouse={x:0,y:0};
+  if(!window.THREE||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var canvas=document.getElementById('scene');
+  var renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  var scene=new THREE.Scene();
+  var camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,100);
+  camera.position.z=11;
+
+  var knot=new THREE.Mesh(
+    new THREE.TorusKnotGeometry(2.55,.72,180,26),
+    new THREE.MeshStandardMaterial({color:0x5a6cff,wireframe:true,transparent:true,opacity:.32})
+  );
+  knot.position.set(3.4,.4,-1.5);
+  scene.add(knot);
+
+  var core=new THREE.Mesh(
+    new THREE.IcosahedronGeometry(1.15,1),
+    new THREE.MeshStandardMaterial({color:0x8b7bff,flatShading:true,transparent:true,opacity:.85,roughness:.25,metalness:.55})
+  );
+  core.position.copy(knot.position);
+  scene.add(core);
+
+  var shards=[];
+  var shardGeo=new THREE.OctahedronGeometry(.32,0);
+  var shardMats=[0x4fd8ff,0xff7bd5,0x8b7bff].map(function(c){
+    return new THREE.MeshStandardMaterial({color:c,flatShading:true,transparent:true,opacity:.8,roughness:.3,metalness:.4});
+  });
+  for(var i=0;i<26;i++){
+    var s=new THREE.Mesh(shardGeo,shardMats[i%3]);
+    s.position.set((Math.random()-.5)*17,(Math.random()-.5)*10,(Math.random()-.5)*6-1);
+    s.rotation.set(Math.random()*3,Math.random()*3,Math.random()*3);
+    s.userData={rs:(Math.random()-.5)*.012,fs:Math.random()*.9+.35,ph:Math.random()*6.28,y:s.position.y};
+    scene.add(s);shards.push(s);
+  }
+
+  var pCount=900,pos=new Float32Array(pCount*3);
+  for(var j=0;j<pCount;j++){pos[j*3]=(Math.random()-.5)*24;pos[j*3+1]=(Math.random()-.5)*15;pos[j*3+2]=(Math.random()-.5)*9-2;}
+  var pGeo=new THREE.BufferGeometry();
+  pGeo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  var points=new THREE.Points(pGeo,new THREE.PointsMaterial({color:0x9fc4ff,size:.035,transparent:true,opacity:.75}));
+  scene.add(points);
+
+  scene.add(new THREE.AmbientLight(0x8899ff,.75));
+  var l1=new THREE.PointLight(0x4fd8ff,2.4,40);l1.position.set(-7,5,6);scene.add(l1);
+  var l2=new THREE.PointLight(0xff7bd5,2.0,40);l2.position.set(8,-5,5);scene.add(l2);
+
+  function resize(){
+    renderer.setSize(innerWidth,innerHeight);
+    camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+    var mobile=innerWidth<760;
+    knot.position.x=mobile?0:3.4;knot.position.y=mobile?2.6:.4;
+    core.position.copy(knot.position);
+    var sc=mobile?.72:1;knot.scale.set(sc,sc,sc);core.scale.set(sc,sc,sc);
+  }
+  addEventListener('resize',resize);resize();
+
+  var clock=new THREE.Clock();
+  (function animate(){
+    requestAnimationFrame(animate);
+    var t=clock.getElapsedTime();
+    knot.rotation.x=t*.16;knot.rotation.y=t*.21;
+    core.rotation.x=-t*.24;core.rotation.y=t*.3;
+    core.position.y=knot.position.y+Math.sin(t*.9)*.16;
+    shards.forEach(function(s){
+      s.rotation.x+=s.userData.rs;s.rotation.y+=s.userData.rs*1.4;
+      s.position.y=s.userData.y+Math.sin(t*s.userData.fs+s.userData.ph)*.35;
+    });
+    points.rotation.y=t*.018;
+    camera.position.x+=(mouse.x*1.5-camera.position.x)*.04;
+    camera.position.y+=(-mouse.y*1.1-camera.position.y)*.04;
+    camera.lookAt(0,0,0);
+    renderer.render(scene,camera);
+  })();
+})();
+</script>
+</body>
+</html>
